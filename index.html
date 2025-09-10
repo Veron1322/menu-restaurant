@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Great+Vibes&family=Poppins:wght@100;500;700&family=Roboto:wght@100..900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+
+        section {
+            margin-top: 50px;
+        }
+
+        body {
+            position: relative;
+            font-family: "Poppins", sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 85%;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 50px;
+            background-color: #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0, 1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: "Great Vibes", cursive;
+            font-size: 4.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-align: center;
+            cursor: pointer;
+            background: linear-gradient(90deg, #008751, #ffd700, #e8112d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, text-shadow 0.3s ease;
+            font-family: "Great Vibes", cursive;
+        }
+
+        .logo:hover {
+            transform: scale(1.1);
+            text-shadow: 4px 4px 12px rgba(0, 0, 0, 0, 4);
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar ul li a {
+            font-size: 1.1rem;
+            text-decoration: none;
+            color: #333;
+            position: relative;
+        }
+
+        .navbar ul li a::before {
+            position: absolute;
+            top: -5px;
+            left: 0;
+            content: "";
+            width: 0;
+            height: 2px;
+            border-radius: 6px;
+            background: linear-gradient(90deg, #008751, #ffd700, #e8112d);
+            transition: 0.5s;
+        }
+
+        .navbar ul li a:hover::before {
+            width: 100%;
+        }
+
+        .navbar ul li a::after {
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            content: "";
+            width: 0;
+            height: 2px;
+            border-radius: 6px;
+            background: linear-gradient(90deg, #008751, #ffd700, #e8112d);
+            transition: 0.5s;
+        }
+
+        .navbar ul li a:hover::after {
+            width: 100%;
+        }
+
+        .navbar ul li a:hover {
+            color: #222;
+        }
+
+        #home {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 50px;
+            background: #fff;
+        }
+
+        .left {
+            max-width: 50%;
+        }
+
+        .left h4 {
+            font-size: 2rem;
+            font-weight: 500;
+            color: #008751;
+            margin-bottom: 10px;
+            font-family: "Great Vibes", cursive;
+        }
+
+        .left h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 20px;
+            line-height: 1.3;
+            font-family: "Great Vibes", cursive;
+
+        }
+
+        #home.left p {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        #home.right img {
+            max-width: 500px;
+            border-radius: 16px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        #plats {
+            padding: 70px 50px;
+            background: #f9f9f9;
+            text-align: center;
+
+        }
+
+        #plats h4 {
+            font-size: 2rem;
+            font-weight: 500;
+            color: #008751;
+            margin-bottom: 10px;
+            font-family: "Great Vibes", cursive;
+
+        }
+
+        #plats h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 35px;
+            color: #222;
+            font-family: "Great Vibes", cursive;
+        }
+
+        .plats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .plat-card {
+            background: #fff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .plat-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .plat-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .plat-card h2 {
+            margin: 15px 0 8px;
+            font-size: 1.3rem;
+            color: #e8112d;
+            font-family: "Great Vibes", cursive;
+        }
+
+        .plat-card p {
+            font-size: 1rem;
+            color: #555;
+            padding: 0 15px 10px;
+        }
+
+        #apropos {
+            padding: 80px 60px;
+            background: #fff;
+            text-align: center;
+        }
+
+        #apropos h4 {
+            font-size: 2rem;
+            color: #008751;
+            font-weight: 500;
+            margin-bottom: 10px;
+            font-family: "Great Vibes", cursive;
+        }
+
+        #apropos h2 {
+            font-size: 3.5rem;
+            font-weight: 500;
+            margin-bottom: 50px;
+            color: #222;
+            font-family: "Great Vibes", cursive;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+            text-align: left;
+        }
+
+        .left p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .atout {
+            background: #f9f9f9;
+            padding: 20px;
+            border-left: 5px solid #e8112d;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .atout:hover {
+            transform: translateY(-5px);
+        }
+
+        .atout h3 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            color: #008751;
+            font-family: "Great Vibes", cursive;
+        }
+
+        .atout p {
+            font-size: 1.2rem;
+            color: #555;
+        }
+
+        #commentaires {
+            padding: 80px 10%;
+            background: #fdfdfd;
+            text-align: center;
+        }
+
+        #commentaires h4 {
+            font-size: 2rem;
+            color: #008751;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            font-family: "Great Vibes", cursive;
+        }
+
+        #commentaires h2 {
+            font-size: 3rem;
+            margin-bottom: 50px;
+            color: #333;
+            font-family: "Great Vibes", cursive;
+        }
+
+        .témognages {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .temoignage {
+            flex: 1 1 30%;
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .temoignage:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .accent {
+            font-family: "Great Vibes", cursive;
+            font-size: 2.5rem;
+            background: linear-gradient(90deg, #008751, #ffd700, #e8112d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .temoignage img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #008751;
+        }
+
+        .temoignage p {
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 10px;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        .temoignage h3 {
+            font-size: 16px;
+            color: #222;
+            margin-top: 5px;
+        }
+
+        footer {
+            background-color: #2c2c2c;
+            color: #fff;
+            padding: 50px 10%;
+            font-family: 'Arial' sans-serif;
+            margin-top: 40px;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .about h3 {
+            font-size: 3.5rem;
+            color: #ff6600;
+            margin-bottom: 15px;
+            font-family: "Great Vibes", cursive;
+
+        }
+
+        .about p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .links h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #ff6600;
+        }
+
+        .links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .links ul li {
+            margin-bottom: 8px;
+        }
+
+        .links ul li a {
+            text-decoration: none;
+            color: #fff;
+            transition: 0.3s;
+        }
+
+        .links ul li a:hover {
+            color: #ff6600;
+            /*Accent au survol*/
+        }
+
+        .links i {
+            font-size: 25px;
+            color: #fff;
+        }
+
+        .links i:hover {
+            color: #ff6600;
+        }
+
+        .contacts h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #ff6600;
+            font-family: "Great Vibes", cursive;
+
+        }
+
+        .contacts p {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .bottom {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 2.5rem;
+            color: #ccc;
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            font-family: "Great Vibes", cursive;
+
+        }
+
+        #openModal {
+            background-color: #e67e22;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            /*Bouton Arrondis*/
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3 ease;
+            /*Animation légère*/
+        }
+
+        #openModal:hover {
+            background-color: #d35400;
+        }
+
+        .modal {
+            display: none;
+            /*Caché par défaut*/
+            position: fixed;
+            /*Caché au dessus*/
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            /*Plein ecran*/
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.6);
+            /*Fond noir tranparent*/
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 8% auto;
+            /*Centrée verticalement et horizontalement*/
+            padding: 25px;
+            border-radius: 15px;
+            width: 400px;
+            /*Largeur fixe*/
+            max-width: 90%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.45s;
+            /*Animation d'apparition;*/
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close {
+            float: right;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .modal-content form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-content label {
+            margin: 10px 0 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .modal-content input,
+        .modal-content select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .modal-content button {
+            margin-top: 15px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .modal-content button:hover {
+            background-color: #1e8449;
+        }
+
+
+        /*Responsive design*/
+        @media(max-width:992px) {
+            .temoignages {
+                gap: 30px;
+            }
+
+            .temoignage {
+                flex: 1 1 45%;
+                /*2 cartes par ligne sur tablette*/
+            }
+        }
+
+        @media(max-width:600px) {
+            .temoignages {
+                flex-direction: column;
+                /*Les cartes s'empilent*/
+                align-items: center;
+            }
+
+            .temoignage {
+                flex: 1 1 100%;
+                max-width: 90%;
+            }
+        }
+
+        /*PC grand ecran:les temognages s'alignent;tablette:2 temognages par ligne;télephone:1 temoignage par ligne*/
+        #confirmationModal {
+            display: none;
+            position: fixed;
+            z-index: 2;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+
+        #confirmationModal.modal-content {
+            background: #fff;
+            margin: 15% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 400%;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        #confirmationModal h2 {
+            color: #28a745;
+        }
+
+        .close-confirmation {
+            color: #888;
+            float: right;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* --- Tablettes (écrans moyens <= 992px) --- */
+        @media (max-width: 992px) {
+
+            /* Header */
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+                margin-top: 10px;
+            }
+
+            /* Section Home */
+            #home {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            #home .left {
+                padding: 20px;
+            }
+
+            #home .right img {
+                max-width: 80%;
+                margin-top: 20px;
+            }
+
+            /* Section Plats */
+            .plats-container {
+                grid-template-columns: repeat(2, 1fr);
+                /* 2 plats par ligne */
+                gap: 20px;
+            }
+
+            /* Section Pourquoi nous choisir */
+            .atouts {
+                grid-template-columns: repeat(2, 1fr);
+                /* 2 atouts par ligne */
+                gap: 20px;
+            }
+
+            /* Témoignages */
+            .temoignage {
+                flex: 1 1 45%;
+            }
+        }
+
+        /* --- Téléphones (petits écrans <= 600px) --- */
+        @media (max-width: 600px) {
+
+            /* Header */
+            header {
+                padding: 15px;
+            }
+
+            nav ul {
+                gap: 10px;
+            }
+
+            /* Section Home */
+            #home {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            #home .left h1 {
+                font-size: 28px;
+            }
+
+            #home .left p {
+                font-size: 14px;
+            }
+
+            #home .right img {
+                max-width: 100%;
+            }
+
+            /* Section Plats */
+            .plats-container {
+                grid-template-columns: 1fr;
+                /* 1 plat par ligne */
+            }
+
+            /* Section Pourquoi nous choisir */
+            .atouts {
+                grid-template-columns: 1fr;
+                /* 1 atout par ligne */
+            }
+
+            /* Témoignages */
+            .temoignages-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .temoignage {
+                flex: 1 1 100%;
+                max-width: 90%;
+            }
+        }
+        @media(max-width:768px){
+            .content{
+                flex-direction: column;
+                text-align: center;
+            }
+            .about, .links, .contacts{
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <p>Saveurs du Bénin</p>
+        </div>
+        <nav class="navbar">
+            <ul>
+                <li><a href="#index.html">Accueil</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="reservation.html">Réservation</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section id="home">
+        <div class="left">
+            <h4> Bienvenue chez <strong class="accent">Saveurs du Bénin</strong></h4>
+            <h1>Un voyage culinaire au coeur du Bénin</h1>
+            <p>Dégustez des plats authentiques préparés avec passion et des ingrédients frais, pour une expérience
+                unique aux couleurs et aux saveurs du Bénin</p>
+            <button id="openModal">Commnader maintenant</button>
+        </div>
+        <div class="right">
+            <img src="images/accueil/fond 1.jpg" alt="Restaurant">
+        </div>
+    </section>
+    <section id="plats">
+        <h4>Découvrez nos spécialités</h4>
+        <h1> Plats Populaires</h1>
+        <div class="plats-container">
+            <div class="plat-card">
+                <img src="images/accueil/image A.jpeg" alt="Amiwo">
+                <p>Amiwo au poulet</p>
+                <h2>5500 Fcfa</h2>
+                <a href="#">Buy</a>
+            </div>
+            <div class="plat-card">
+                <img src="images/accueil/image B.jpg" alt="Akassa">
+                <p>Akassa & monyo</p>
+                <h2>3500</h2>
+                <a href="#">Buy</a>
+            </div>
+            <div class="plat-card">
+                <img src="images/accueil/image C.jpg" alt="Wassa-Wassa">
+                <p>Wassa-Wassa</p>
+                <h2>4500 Fcfa</h2>
+                <a href="#">Buy</a>
+            </div>
+            <div class="plat-card">
+                <img src="images/accueil/image D.jpg" alt="Igname Pilé">
+                <p>Igname Pilé & sauce d'arachide</p>
+                <h2>3500 Fcfa</h2>
+                <a href="#">Buy</a>
+            </div>
+            <div class="plat-card">
+                <img src="images/accueil/image E.jpg" alt="Piron">
+                <p>Piron & viande de porc</p>
+                <h2>5000 Fcfa</h2>
+                <a href="#">Buy</a>
+            </div>
+            <div class="plat-card">
+                <img src="images/accueil/image F.jpg" alt="Riz">
+                <p>Riz au gras & poulet</p>
+                <h2>5000</h2>
+                <a href="#">Buy</a>
+            </div>
+            <div class="plat-card">
+                <img src="images/accueil/image G.jpg" alt="Ablo">
+                <p>Ablo & Sauce Tomate au Poisson</p>
+                <h2>5000 Fcfa</h2>
+                <a href="#">Buy</a>
+            </div>
+            <div class="plat-card">
+                <img src="images/accueil/image H.jpg" alt="Atassi">
+                <p>Atassi</p>
+                <h2>5000</h2>
+                <a href="#">Buy</a>
+            </div>
+    </section>
+    <section id="apropos">
+        <h4>A propos </h4>
+        <h2>Pourquoi nous choisir?</h2>
+        <div class="container">
+            <div class="left">
+                <p>Chez <strong class="accent">Saveurs du Bénin</strong>, nous vous offrons bien plus qu'un simple
+                    repas:
+                    une immersion au coeur des traditions culinaires béninoises.
+                    Nos plats sont préparés avec des ingrédients frais, locaux et sélectionnés avec soin.
+                    Que ce soit pour un déjeuner rapide ou un diner en famille nous mettons tout en oeuvre pour que
+                    votre expérience soit inoubliable</p>
+            </div>
+            <div class="apropos-right"></div>
+            <div class="atout">
+                <h3>Cuisine authentique</h3>
+                <p>Des recettes traditionnelles transmises de génération en génération</p>
+            </div>
+            <div class="atout">
+                <h3>Service rapide</h3>
+                <p>Un accueil chaleureux et des plats servis sans attente excessive</p>
+            </div>
+            <div class="atout">
+                <h3>Qualité garantie</h3>
+                <p>Hygiène, fraicheur, et gout au rendez-vous dans chaque assiette </p>
+            </div>
+            <div class="atout">
+                <h3>Ambiance conviviale</h3>
+                <p>Un cadre chaleureux quo vous fait voyager au coeur du Bénin, idéal pour partager un bon moment</p>
+            </div>
+        </div>
+    </section>
+    <section id="commentaires">
+        <h4>Témoignages</h4>
+        <h2>Ce que disent nos clients </h2>
+        <div class="temoignages">
+            <div class="temoignage">
+                <img src="images/accueil/I 2.jpg" alt="icone1">
+                <p>Un véritable voyage gustatif!Les saveurs béninoises sont incroyables et le service est impeccable
+                </p>
+                <h3>Aicha D.</h3>
+            </div>
+            <div class="temoignage">
+                <img src="images/accueil/I 3.jpg" alt="icone2">
+                <p>J'ai adoré le cadre chaleureux et les plats traditionnels. Je recommande vivement</p>
+                <h3>Marc K.</h3>
+            </div>
+            <div class="temoignage">
+                <img src="images/accueil/I 4.jpg" alt="icone3">
+                <p>"Le meilleur endroit pour découvrir la cuisine béninoise authentique. Une expérience inoubliable</p>
+                <h3>Fatou s.</h3>
+            </div>
+        </div>
+        <footer>
+            <div class="content">
+                <div class="about">
+                    <h3>Saveurs du Bénin</h3>
+                    <p>Découvrez les vraies saveurs béninoises dans un cadre chaleureux et convivial. Suivez-nous sur
+                        les
+                        réseaux sociaux </p>
+                </div>
+                <div class="links">
+                    <h4>Liens utiles</h4>
+                    <ul>
+                        <li><a href="#home">Accueil</a></li>
+                        <li><a href="#plats">Plats Populaires</a></li>
+                        <li><a href="#apropos">A propos</a></li>
+                        <li><a href="#commentaires">Témognages</a></li>
+                        <li><a href="#openModal">Commander maintenant</a></li>
+                    </ul>
+                    <a href="#"><i class="fa-brands fa-square-twitter"></i> </a>
+                    <a href="#"><i class="fa-brands fa-square-instagram"></i> </a>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                </div>
+                <div class="contacts">
+                    <h4>Contacts</h4>
+                    <p>Télephone:+229 59 94 68 11</p>
+                    <p>E-mail:contacts@saveursdubénin.bj</p>
+                    <p>Adresse:Cotonou, Bénin</p>
+                    <h4>Horaires</h4>
+                    <p>Lundi-Samedi :06h30 23h</p>
+                    <p>Dimanche:09h-23h</p>
+                </div>
+            </div>
+            <div class="bottom">
+                <p>&copy;2025 Saveurs du Bénin-tous droits réservés</p>
+            </div>
+        </footer>
+        <div id="orderModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Passer une commande</h2>
+                <form id="commandeForm">
+                    <label for="name">Nom complet</label>
+                    <input type="text" id="name" placeholder="Entrez votre nom" required>
+                    <label for="phone">Téléphone</label>
+                    <input type="tel" id="phone" placeholder="Entrez votre numéro" required>
+                    <label for="dish">Plat choisi</label>
+                    <select id="dish" required>
+                        <option value="Amiwo">Amiwo & poulet</option>
+                        <option value="Akassa">Akassa & sauce gombo</option>
+                        <option value="Wassa-Wassa">Wassa-Wassa</option>
+                        <option value="Piron">Piron & viande de porc</option>
+                        <option value="Riz">Riz au gras & poulet</option>
+                        <option value="Igname">Igname Pilé & sauce d'arachide</option>
+                        <option value="Ablo">Ablo & Sauce Tomate au Poisson</option>
+                        <option value="Atassi">Atassi</option>
+                    </select>
+                    <label for="quantity">Quantité</label>
+                    <input type="number" id="quantity" min="1" value="1" required>
+                    <button type="submit">Valider la commande</button>
+                </form>
+            </div>
+        </div>
+        <div id="confirmationModal" class="modal">
+            <div class="modal-content">
+                <span class="close-confirmation">&times;</span>
+                <h2>Commande envoyée</h2>
+                <p>Merci beaucoup! Votre commande a bien été enrégistrée</p>
+            </div>
+        </div>
+        <script src="index.js"></script>
+</body>
+
+</html>

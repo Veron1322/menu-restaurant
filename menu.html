@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Great+Vibes&display=swap');
+
+        * {
+            margin: 0;
+            /*Supprime les marges autour de la page*/
+            padding: 0;
+            /*Supprime les espacements internes */
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /*définit la police principale*/
+            background-color: #faf8f6;
+            /*Couleur de fond beige clair*/
+            color: #333;
+            /*Couleur du texte en gris*/
+            line-height: 1.6;
+        }
+
+        header {
+            padding: 2rem 1.5rem;
+            /*Ajoute des espacements internes*/
+            background: linear-gradient(135deg, #fff8f0, #fdebd0);
+            /*Fond de ton clair*/
+            border-bottom: 2px solid #f1dac4;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 2.6rem;
+            font-weight: 600;
+            color: #5a3e2b;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: "Cormorant Garamond", serif;
+        }
+
+        .accent {
+            font-size: 3.2rem;
+            color: #b4a373;
+            display: block;
+            margin-bottom: -0.2rem;
+            font-family: "Great Vibes", cursive;
+        }
+
+        .divider {
+            width: 80px;
+            height: 3px;
+            background: #d4a373;
+            margin: 0.8rem auto 1rem auto;
+            border-radius: 2px;
+        }
+
+        .header p {
+            font-size: 1rem;
+            color: #666666;
+            margin-top: 0;
+        }
+
+        /* Navigation */
+        header nav {
+            margin-top: 1.5rem;
+        }
+
+        header nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        header nav ul li a {
+            text-decoration: none;
+            font-family: "Cormorant Garamond", serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #5a3e2b;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        /* Hover */
+        header nav ul li a:hover {
+            background: rgba(184, 92, 56, 0.1);
+            color: #b85c38;
+        }
+
+        /* Lien actif */
+        header nav ul li a.active {
+            background: linear-gradient(135deg, #fff8f0, #fdebd0);
+            border: 2px solid #d4a373;
+            color: #b85c38;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header{
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px 20px;
+            }
+           
+
+            header nav ul {
+                flex-direction: column;
+                gap: 1rem;
+                width: 100%;
+                margin-top: 15px;
+
+            }
+
+            header nav ul a{
+                display: block;
+                width: 100%;
+                padding: 8px 0;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+
+            }
+        }
+        @media (max-width:480px){
+            .logo{
+                font-size: 1.2em;
+            }
+            .header nav ul li a{
+                font-size: 0.9em;
+                padding: 6px 0;
+            }
+        }
+        .intro {
+            display: flex;
+            /*Place le texte à gauche et l'image à droite cote à cote*/
+            align-items: center;
+            /*Centre verticalement les deux parties*/
+            justify-content: space-between;
+            /*Sépare le texte et l'image */
+            padding: 50px 80px;
+            /*Ajoute un grand espace interne autour de la section*/
+            background: linear-gradient(135deg, #fff8f0, #fdebd0);
+        }
+
+        .intro h4 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #2c3e50;
+            margin-bottom: 10px;
+             font-family: "Great Vibes", cursive;
+        }
+
+        .intro h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            line-height: 1.3;
+            font-family: "Great Vibes", cursive;
+        }
+
+        .intro.left {
+            max-width: 50%;
+            /*Limite la largeur à la moitié de l'écran*/
+        }
+
+        .intro.left p {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .intro-right img {
+            width: 500px;
+            border-radius: 15px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .filters {
+            padding: 2rem;
+            background: #f9f9f9;
+            border-radius: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            max-width: 900px;
+            margin: 2rem auto;
+            font-family: "Segoe UI", Roboto, sans-serif;
+        }
+
+        .filters h2 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #333;
+            font-family: "Great Vibes", cursive;
+
+        }
+
+        .filters-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn.chip {
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            border: 1px solid #f0d9b5;
+            background: #ffffff;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: #5a3e1b;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn.chip:hover {
+            background: #fdebd0;
+            border-color: #e67e22;
+            color: #d35400;
+            transform: translateY(-2px);
+        }
+
+        .btn.chip[aria-selected="true"] {
+            background: #e67e22;
+            color: #fff;
+            border: 1px solid #d35400;
+            box-shadow: 0 4px 10px rgba(214, 84, 0, 0.25);
+        }
+
+        .menu {
+            background: linear-gradient(135deg, #fff8f0, #fdebd0);
+            padding: 20px;
+            margin: auto;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            padding: 15px;
+            text-align: center;
+            max-width: 350px;
+            margin: auto;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card.hide {
+            opacity: 0;
+            transform: scale(0.95);
+            pointer-events: none;
+            position: absolute;
+
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-media img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .card-body {
+            padding: 1rem 1.2rem;
+            flex: 1;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.4rem;
+            color: #5a3e1b;
+            font-family: "Great Vibes", cursive;
+
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            color: #6b4e2e;
+            margin-bottom: 1rem;
+
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+        .card-meta a{
+            text-decoration: none;
+        }
+
+        .price {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #a0522d;
+            display: block;
+             font-family: "Great Vibes", cursive;
+        }
+
+        .btn-order {
+            background: #e67e22;
+            color: #fff;
+            border: none;
+            border-radius: 2rem;
+            padding: 0.4rem 1rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+
+        .btn-order:hover {
+            background: #d35400;
+            transform: scale(1.05);
+        }
+
+        .badge-benin {
+            display: inline-block;
+            margin-top: 0.6rem;
+            padding: 0.25rem 0.7rem;
+            background: #f39c12;
+            color: #fff;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(243, 156, 18, 0.25);
+        }
+
+        .card.highlight {
+            border: 2px solid#f39c12;
+            background: #fffdf8;
+        }
+        @media(max-width:992px){
+            .intro{
+                flex-direction: column;
+                text-align: center;
+            }
+            .intro-right img{
+                max-width: 90%;
+                margin-top: 20px;
+            }
+            .menu-grid{
+                grid-template-columns: repeat(2,1fr);
+                gap: 15px;
+            }
+            .filters-group{
+                flex-wrap: wrap;
+                gap: 10px;
+                justify-content: center;
+            }
+        }
+        @media(max-width:600px){
+            .intro h1{
+                font-size: 1.6em;
+            }
+            .intro p{
+                font-size: 0.95em;
+            }
+            .menu-grid{
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .card{
+                padding: 12px;
+            }
+            .card-media img{
+                height: auto;
+            }
+            .filters-group button{
+                font-size: 0.85em;
+                padding: 8px 14px;
+            }
+            .card-meta button{
+                font-size: 0.85em;
+                padding: 6px 12px;
+            }
+        }
+
+        .filter {
+            padding: 2rem;
+            background: #ffffff;
+            border-radius: 25px;
+            max-width: 900px;
+            margin: 3rem auto;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #333;
+            text-align: center;
+            font-family: "Great Vibes", cursive;
+        }
+
+        .filter p {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            color: #666666;
+            font-family: "Cormorant Garamond", serif;
+            text-align: center;
+        }
+
+        .filter-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-group button {
+            background: #ffffff;
+            border: 2px solid#f5b97d;
+            color: #5a4633;
+            font-weight: 500;
+            padding: 8px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filters-group button:hover {
+            background: #fdebd0;
+            color: #5a4633;
+        }
+
+        .filter-group button.active {
+            background: #f5b97d;
+            color: #ffffff;
+            border-color: #f5b97d;
+        }
+
+        #boissons {
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 20px;
+            transition: transform 0.5s ease;
+        }
+
+        .card.drink {
+            min-width: 280px;
+            background: #ffffff;
+            border: 1px solid #fdebd0;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .card.drink img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .card.drink h3 {
+            color: #5a4633;
+            font-size: 2rem;
+            font-family: "Great Vibes", cursive;
+        }
+
+        .card.drink p {
+            font-size: 14px;
+            color: #7a6a55;
+            display: block;
+            margin: 5px 0;
+        }
+        .card.drink a{
+            text-decoration: none;
+        }
+
+        .pricedrink {
+            font-weight: bold;
+            color: #e07b39;
+            display: block;
+            margin: 5px 0;
+            font-family: "Great Vibes", cursive;
+            font-size: 1.5rem;
+        }
+
+        .btn-commande {
+            background: #f5b97d;
+            border: none;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn-commande:hover {
+            background: #e07b39;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #f5b97d;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 5;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .carousel-btn:hover {
+            background: #e07b39;
+        }
+
+        .carousel-btn.prev {
+            left: -8px;
+        }
+
+        .carousel-btn.next {
+            right: -8px;
+        }
+
+        /* Amélioration visuelle pour les scrollbars (cache sur webkit) */
+        .carousel-track::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .carousel-track::-webkit-scrollbar-thumb {
+            background: rgba(90, 70, 51, 0.12);
+            border-radius: 8px;
+        }
+
+        /* ---------- Responsive : mobile/tablette ---------- */
+        @media (max-width: 768px) {
+
+            /* On masque les boutons nav : l'utilisateur scroll natif au doigt */
+            .carousel-btn {
+                display: none;
+            }
+
+            /* Track devient scrollable horizontal natif (touch-friendly) */
+            .carousel-track {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scroll-snap-type: x mandatory;
+                /* "accroche" par page */
+                gap: 14px;
+                padding: 14px;
+            }
+
+            /* Chaque carte occupe ~80% de la largeur pour être lisible */
+            .card.drink {
+                flex: 0 0 80%;
+                /* largeur = 80% du conteneur visible */
+                min-width: 80%;
+                scroll-snap-align: start;
+                /* point d'accroche pour le snap */
+            }
+
+            /* Ajustements images/taille */
+            .card.drink img {
+                height: 180px;
+            }
+        }
+
+        /* Optionnel : tablettes en mode paysage (2 cartes visibles) */
+        @media (min-width: 769px) and (max-width: 1000px) {
+            .card.drink {
+                flex: 0 0 45%;
+                min-width: 45%;
+            }
+
+            /* 2 cartes côte à côte */
+            .carousel-container {
+                max-width: 900px;
+            }
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #fff8f0, #fdebd0);
+            /* Dégradé harmonieux */
+            padding: 40px 20px;
+            /* Espacement intérieur */
+            color: #333;
+            /* Texte sombre pour contraster avec le fond clair */
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Conteneur principal du footer */
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            /* 4 colonnes égales */
+            gap: 30px;
+            /* Espacement entre colonnes */
+            max-width: 1200px;
+            margin: 0 auto;
+            /* Centrer le footer */
+
+        }
+
+        /* Style des colonnes */
+        .footer-col h3,
+        .footer-col h4 {
+            margin-bottom: 15px;
+            color: #b3541e;
+            /* Un brun/orangé pour rappeler la cuisine */
+             font-family: "Great Vibes", cursive;
+             font-size: 2rem;
+        }
+
+        .footer-col p,
+        .footer-col ul {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            /* Retire les puces */
+            padding: 0;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 8px;
+        }
+
+        /* Logo du footer */
+        .footer-logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            font-family: "Great Vibes", cursive;
+        }
+
+        /* Réseaux sociaux */
+        .social-links a {
+            display: inline-block;
+            margin-right: 10px;
+            font-size: 18px;
+            color: #b3541e;
+            /* Même couleur que les titres */
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #ff6600;
+            /* Plus vif au survol */
+            transform: scale(1.2);
+            /* Zoom léger */
+        }
+
+        /* Bas du footer */
+        .footer-bottom {
+            margin-top: 30px;
+            text-align: center;
+            border-top: 1px solid #ddd;
+            /* Ligne séparatrice discrète */
+            padding-top: 15px;
+        }
+
+        .footer-bottom p {
+            font-size: 2rem;
+            color: #666;
+            font-family: "Great Vibes", cursive;
+        }
+
+        /* Responsive (mobile/tablette) */
+        @media (max-width: 768px) {
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+                /* 2 colonnes au lieu de 4 */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                /* Une seule colonne sur petits écrans */
+                text-align: center;
+            }
+
+            .social-links {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1 class="logo"> <span class="accent">Menu</span> Gastronomique</h1>
+        <p class="header-p"> Découvrez nos saveurs raffinées</p>
+        <div class="divider"></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="#menu.html" class="active">Menu</a></li>
+                <li><a href="reservation.html">Réservation</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section class="intro">
+        <h1>Menu varié & spécialités béninoises</h1>
+        <div class="intro-left">
+            <p>
+                Découvrez nos plats traditionnelles béninois ainsi qu'un tour du monde culinaire.
+                Pour un gustatif unique nous vous proposons également des spécialités africaines, européennes,
+                americaines et asiatiques.
+            </p>
+        </div>
+        <div class="intro-right">
+            <img src="images/entrees/fond 2.jpg" alt="fond1"> <!--Image décorative pour illustter l'intro-->
+        </div>
+    </section>
+    <section class="filters">
+        <div class="container">
+            <!--Fitre 1: Specialité-->
+            <div class="filters-group">
+                <h2>Spécialité</h2>
+                <div class="filter-buttons-specialite" id="filter-specialite" role="tablist"
+                    aria-label="Filtrer par spécialité">
+                    <!--data-value: valeur lue par le JS-->
+                    <button class="btn chip active" data-value="all" role="tab" aria-selected="true">Toutes</button>
+                    <button class="btn chip benin-first" data-value="beninoise" role="tab"
+                        aria-selected="false">Beninoise</button>
+                    <button class="btn chip" data-value="africaine" role="tab" aria-selected="false">Africaines</button>
+                    <button class="btn chip" data-value="europeenne" role="tab"
+                        aria-selected="false">Européenne</button>
+                    <button class="btn chip" data-value="americaine" role="tab"
+                        aria-selected="false">Américaine</button>
+                    <button class="btn chip" data-value="asiatique" role="tab" aria-selected="false">Asiatiques</button>
+                </div>
+            </div>
+            <!--Filtre 2:Moment de la journée-->
+            <div class="filters-group">
+                <h2>Moments de la journée</h2>
+                <div class="filter-buttons-moment" id="filter-moment" role="tablist"
+                    aria-label="Filtrer par moment de la journée">
+                    <button class="btn chip active" data-value="all" role="all" aria-selected="true">Tous</button>
+                    <button class="btn chip" data-value="petit-dejeuner" role="tab"
+                        aria-selected="false">Petit-Déjeuner</button>
+                    <button class="btn chip" data-value="dejeuner" role="tab" aria-selected="false">Déjeuner</button>
+                    <button class="btn chip" data-value="gouter" role="tab" aria-selected="false">Gouter</button>
+                    <button class="btn chip" data-value="diner" role="tab" aria-selected="false">Diner</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--Grille des plats
+    -Chaque carte comprends 3 attributs clés pour le JS:
+    .data-specialite: pour chaque spécialité, béninoise| africaine| européenne| américaine| asiatique
+    .data-moment: pour chaque moment de la journée ,petit-déjeuner| déjeuner| gouter| diner
+    .data-course: entree| plat de résistance| dessert
+    -->
+    <main class="menu">
+        <div class="menu-grid">
+            <!--Spécialité Beninoise mise en avant-->
+            <!--BENINOISE_PETIT-DEJEUNER-->
+            <article class="card highlight" data-specialite="beninoise" data-moment="petit-dejeuner"
+                data-course="entree">
+                <figure class="card-media">
+                    <img src="images/entrees/entree 1.jpg" alt="Beignets de mais">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title"> Entrée - Beignets de mais</h4>
+                    <p class="card-desc">Croustillant et dorés, légerement sucrés.</p>
+                    <div class="card-meta">
+                        <span class="price">2 000 Fcfa </span>
+                        <a href="reservation.html" class="btn-order">Commander</a> 
+                    </div>
+                    <span class="badge badge-benin">Specialité maison</span>
+                </div>
+            </article>
+            <article class="card highlight" data-specialite="beninoise" data-moment="petit-dejeuner" data-course="plat">
+                <figure class="card-media">
+                    <img src="images/plats/plat 1.jpg" alt="Bouillie de mais">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Plat - Bouillie de mais </h4>
+                    <p class="card-desc">Doux et nourrisssant. Parfait pour bien démarrer votre journée</p>
+                    <div class="card-meta">
+                        <span class="price">2 800 Fcfa</span>
+                         <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                    <span class="badge badge-benin">Spécialité maison</span>
+                </div>
+            </article>
+            <article class="card highlight" data-specialite="beninoise" data-moment="petit-dejeuner"
+                data-course="dessert">
+                <figure class="card-media">
+                    <img src="images/desserts/dessert 1.jpg" alt="Fruits locaux">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Dessert - Fruits locaux </h4>
+                    <p class="card-desc">Assortiment frais et de saison</p>
+                    <div class="card-meta">
+                        <span class="price">1 800 Fcfa</span>
+                      <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                    <span class="badge badge-benin">Specialité maison</span>
+                </div>
+            </article>
+            <!--BENINOISE - DEJEUNER-->
+            <article class="card highlight" data-specialite="beninoise" data-moment="dejeuner" data-course="entree">
+                <figure class="card-media">
+                    <img src="images/entrees/entree 2.jpg" alt="Akassa">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Entrée - Akassa sauce tomate</h4>
+                    <p class="card-desc"> Léger, acidulé, ouvre l'appétit </p>
+                    <div class="card-meta">
+                        <span class="price">2 500 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                    <span class="badge badge-benin">Spécialité maison</span>
+                </div>
+            </article>
+            <article class="card highlight" data-specialite="beninoise" data-moment="dejeuner" data-course="plat">
+                <figure class="card-media">
+                    <img src="images/plats/plat 2.jpg" alt="Amiwo">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Plat - Amiwo au poulet </h4>
+                    <p class="card-desc"> Pâte rouge traditionnelle & poulet tendre</p>
+                    <div class="card-meta">
+                        <span class="price">4 800 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                    <span class="badge badge-benin">Specialité maison</span>
+                </div>
+            </article>
+            <article class="card highlight" data-specialite="beninoise" data-moment="dejeuner" data-course="dessert">
+                <figure class="card-media">
+                    <img src="images/desserts/dessert 2.jpg" alt="Gâteau de manioc">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Dessert - Gâteau de manioc</h4>
+                    <p class="card-desc">Moelleux, parfumé à la noix de coco</p>
+                    <div class="card-meta">
+                        <span class="price">2 200 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                    <span class="badge badge-benin">Specialité maison</span>
+                </div>
+            </article>
+            <!--BENINOISE - GOUTER-->
+            <article class="card highlight" data-specialite="beninoise" data-moment="gouter" data-course="entree">
+                <figure class="card-media">
+                    <img src="images/entrees/entree 3.jpg" alt="Akara">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Entrée - Akara</h4>
+                    <p class="card-desc">Beignets de haricots, croustillant</p>
+                    <div class="card-meta">
+                        <span class="price">1 800 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                    <span class="badge badge-benin">Spécialité maison</span>
+                </div>
+            </article>
+            <article class="card highlight" data-specialite="beninoise" data-moment="gouter" data-course="plat">
+                <figure class="card-media">
+                    <img src="images/plats/plat 3.jpg" alt="Gboman sauce">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Plat - Gboman sauce</h4>
+                    <p class="card-desc">Feilles vertes mijotées, savoureuses</p>
+                    <div class="card-meta">
+                        <span class="price">3 500 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                    <span class="badge badge-benin">Specialité maison</span>
+                </div>
+            </article>
+            <article class="card highlight" data-specialite="beninoise" data-moment="gouter" data-course="dessert">
+                <figure class="card-media">
+                    <img src="images/desserts/dessert 3.jpg" alt="Banane Rotie">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Dessert - Banane Rotie</h4>
+                    <p class="card-desc">Caramelisée, sevie tiède</p>
+                    <div class="card-meta">
+                        <span class="price">1 700 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                    <span class="badge badge-benin">Spécialité maison</span>
+                </div>
+            </article>
+            <!--BENINOISE - DINER-->
+            <article class="card highlight" data-specialite="beninoise" data-moment="diner" data-course="entree">
+                <figure class="card-media">
+                    <img src="images/entrees/entree 4.jpg" alt="Salade">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Entrée - Salade au gingembre</h4>
+                    <p class="card-desc">Fraiche, relevée au gimgembre</p>
+                    <div class="card-meta">
+                        <span class="price">2 300 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                    <span class="badge badge-benin">Specialité maison</span>
+                </div>
+            </article>
+            <article class="card highlight" data-specialite="beninoise" data-moment="diner" data-course="plat">
+                <figure class="card-media">
+                    <img src="images/plats/plat 4.jpg" alt="Igname frit">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Plat - Igname frit</h4>
+                    <p class="card-desc">Consistant, savoureux</p>
+                    <div class="card-meta">
+                        <span class="price">5 200 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                    <span class="badge badge-benin">Specialité maison</span>
+                </div>
+            </article>
+            <article class="card highlight" data-specialite="beninoise" data-moment="diner" data-course="dessert">
+                <figure class="card-media">
+                    <img src="images/desserts/dessert 4.jpg" alt="Ananas grillé">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Dessert - Ananas aux épices</h4>
+                    <p class="card-desc">Ananas grillé, touche de cannelle</p>
+                    <div class="card-meta">
+                        <span class="price">2 000 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                    <span class="badge badge-benin">Spécialité maison</span>
+                </div>
+            </article>
+            <!--Specialité Africaine-->
+            <!--AFRICAINE - PETIT-DEJEUNER--->
+            <article class="card" data-specialite="africaine" data-moment="petit-dejeuner" data-course="entree">
+                <figure class="card-media">
+                    <img src="images/entrees/entree 5.jpg" alt="Plantain-grillée">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Entrée - Plantain-grillée</h4>
+                    <p class="card-desc">Sucré-salé, simple et délicieux </p>
+                    <div class="card-meta">
+                        <span class="price">2 000 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="africaine" data-moment="petit-dejeuner" data-course="plat">
+                <figure class="card-media">
+                    <img src="images/plats/plat 5.jpg" alt="Pap Bouillie">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Plat - Pap bouilli</h4>
+                    <p class="card-desc">Bouillie de mais, réconfortante</p>
+                    <div class="card-meta">
+                        <span class="price">2 500 Fcfa </span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="africaine" data-moment="petit-dejeuner" data-course="dessert">
+                <figure class="card-media">
+                    <img src="images/desserts/dessert 5.jpg" alt="Mangue fraiche">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Dessert - Mangue fraiche</h4>
+                    <p class="card-desc">Bien mure et juteuse</p>
+                    <div class="card-meta">
+                        <span class="price">1 800 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <!--AFRICAINE - DEJEUNER-->
+            <article class="card" data-specialite="africaine" data-moment="dejeuner" data-course="entree">
+                <figure class="card-media">
+                    <img src="images/entrees/entree 6.jpg" alt="Salade à l'Attiékè">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Entrée - Salade à l'Attiékè</h4>
+                    <p class="card-desc">Semoule de manioc, légumes croquant</p>
+                    <div class="card-meta">
+                        <span class="price">2 700Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="africaine" data-moment="dejeuner" data-course="plat">
+                <figure class="card-media">
+                    <img src="images/plats/plat 6.jpg" alt="Riz Jollof">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Plat - Riz Jollof</h4>
+                    <p class="card-desc">Classique d'Afrique de l'Ouest, tomaté</p>
+                    <div class="card-meta">
+                        <span class="price">4 200 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="africaine" data-moment="dejeuner" data-course="dessert">
+                <figure class="card-media">
+                    <img src="images/desserts/dessert 6.jpg" alt="Beignets de banane">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Dessert - Beignets de banane</h4>
+                    <p class="card-desc">Sucrés, croustillant</p>
+                    <div class="card-meta">
+                        <span class="price">2 000 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <!--AFRICAINE - GOUTER-->
+            <article class="card" data-specialite="africaine" data-moment="gouter" data-course="entree">
+                <figure class="card-media">
+                    <img src="images/entrees/entree 7.jpg" alt="Soupe d'arachide">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Entrée - Soupe légère d'arachide</h4>
+                    <p class="card-desc">Légère, saveur de cacahuète</p>
+                    <div class="card-meta">
+                        <span class="price">2 300 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="africaine" data-moment="gouter" data-course="plat">
+                <figure class="card-media">
+                    <img src="images/plats/plat 7.jpg" alt="Suya">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Plat - Suya</h4>
+                    <p class="card-desc">Brochettes épicées, savoureuses</p>
+                    <div class="card-meta">
+                        <span class="price">3 900 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="africaine" data-moment="gouter" data-course="dejeuner">
+                <figure class="card-media">
+                    <img src="images/desserts/dessert 7.jpg" alt="Gâteau de mil">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Dessert - Galettes de mil</h4>
+                    <p class="card-desc">Rustiques, légèrement sucrées</p>
+                    <div class="card-meta">
+                        <span class="price">1 900 Fcfa </span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <!--AFRICAINE - DINER-->
+            <article class="card" data-specialite="africaine" data-moment="diner" data-course="entree">
+                <figure class="card-media">
+                    <img src="images/entrees/entree 8.jpg" alt="Salade d'avocat & tomate">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Entrée - Salade d'avocat & tomate</h4>
+                    <p class="card-desc">Fraicheur du soir</p>
+                    <div class="card-meta">
+                        <span class="price">2 600 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="africaine" data-moment="diner" data-course="plat">
+                <figure class="card-media">
+                    <img src="images/plats/plat 8.jpg" alt="Riz au poisson">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Plat - Thiéboudienne</h4>
+                    <p class="card-desc">Riz au poisson, légumes parfumés</p>
+                    <div class="card-meta">
+                        <span class="price">5 000 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="africaine" data-moment="diner" data-course="dessert">
+                <figure class="card-media">
+                    <img src="images/desserts/dessert 8.jpg" alt="Ananas et coco">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Dessert - Ananas coco</h4>
+                    <p class="card-desc">Exotique et léger</p>
+                    <div class="card-meta">
+                        <span class="price">2 100 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <!--SPECIALITE - EUROPEENNE-->
+            <!--EUROPEENNE - PETIT-DEJEUNER-->
+            <article class="card" data-specialite="europeenne" data-moment="petit-dejeuner" data-course="entree">
+                <figure class="card-media">
+                    <img src="images/entrees/entree 9.jpg" alt="Croissant">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title"> Entrée - Croissant</h4>
+                    <p class="card-desc">Feuilleté, tout juste sorti du four</p>
+                    <div class="card-meta">
+                        <span class="price">1 800 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="europeenne" data-moment="petit-dejeuner" data-course="plat">
+                <figure class="card-media">
+                    <img src="images/plats/plat 9.jpg" alt="Omelette funes herbes">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Plat - Omelette fines herbes</h4>
+                    <p class="card-desc">Moelleuse, parfumée</p>
+                    <div class="card-meta">
+                        <span class="price">2 700 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="europeenne" data-moment="petit-dejeuner" data-course="dessert">
+                <figure class="card-media">
+                    <img src="images/desserts/dessert 9.jpg" alt="Yaourt aux fruits">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Dessert - Yaourt aux Fruits</h4>
+                    <p class="card-desc">Onctueux et fruité</p>
+                    <div class="card-meta">
+                        <span class="price">1 600 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <!--EUROPEENNE - DEJEUNER-->
+            <article class="card" data-specialite="europeenne" data-moment="dejeuner" data-course="entree">
+                <figure class="card-media">
+                    <img src="images/entrees/entree 10.jpg" alt="Bruschetta">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Entrée- Bruschetta</h4>
+                    <p class="card-desc">Tomate, basilic, huile d'olive</p>
+                    <div class="card-meta">
+                        <span class="price">2 400 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="europeenne" data-moment="dejeuner" data-course="plat">
+                <figure class="card-media">
+                    <img src="images/plats/plat 10.jpg" alt="Pâte à la carbonara">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Plat - Pâte à la carbonara</h4>
+                    <p class="card-desc">Crème lardons, parseman</p>
+                    <div class="card-meta">
+                        <span class="price">4 300 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="europeenne" data-moment="dejeuner" data-course="dessert">
+                <figure class="card-media">
+                    <img src="images/desserts/dessert 10.jpg" alt="Tiramisu">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Dessert - Tiramisu</h4>
+                    <p class="card-desc">Classique italien, café & cacao</p>
+                    <div class="card-meta">
+                        <span class="price">2 700 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <!--EUROPEENNE-GOUTER-->
+            <article class="card" data-specialite="europeenne" data-moment="gouter" data-course="entree">
+                <figure class="card-media">
+                    <img src="images/entrees/entree 11.jpg" alt="Soupe à la tomate">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Entrée - Soupe à la tomate</h4>
+                    <p class="card-desc">Veloutée, Reconfortante</p>
+                    <div class="card-meta">
+                        <span class="price">2 200 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="europeenne" data-moment="gouter" data-course="plat">
+                <figure class="card-media">
+                    <img src="images/plats/plat 11.jpg" alt="Quiche lorraine">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Plat - Quiche lorraine</h4>
+                    <p class="card-desc">Fondante, savoureuse</p>
+                    <div class="card-meta">
+                        <span class="price">3 800 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="europeenne" data-moment="gouter" data-course="dessert">
+                <figure class="card-media">
+                    <img src="images/desserts/dessert 11.jpg" alt="Crèpes sucre">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Dessert - Crèpes sucre</h4>
+                    <p class="card-desc">Fines, sucrées, citron (option). </p>
+                    <div class="card-meta">
+                        <span class="price">1 900 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <!--EUROPEENNE - DINER-->
+            <article class="card" data-specialite="europeenne" data-moment="diner" data-course="entree">
+                <figure class="card-media">
+                    <img src="images/entrees/entree 12.jpg" alt="Salade César">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Entrée - Salade César</h4>
+                    <p class="card-desc">Croutons, parseman, sauce maison</p>
+                    <div class="card-meta">
+                        <span class="price">2 800 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="europeenne" data-moment="diner" data-course="plat">
+                <figure class="card-media">
+                    <img src="images/plats/plat 12.jpg" alt="Rissoto aux champions">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Plat - Rissoto aux champions</h4>
+                    <p class="card-desc">Crémeux et parfumés</p>
+                    <div class="card-meta">
+                        <span class="price">5 000 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="europeenne" data-moment="diner" data-course="dessert">
+                <figure class="card-media">
+                    <img src="images/desserts/dessert 12.jpg" alt="Mousse au chocolat">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Dessert - Mousse au chocolat</h4>
+                    <p class="card-desc">Aérienne intense.</p>
+                    <div class="card-meta">
+                        <span class="price">2 600 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <!--SPECIALITE - AMERICAINE-->
+            <!--AMERICAINE - PETIT-DEJEUNER-->
+            <article class="card" data-specialite="americaine" data-moment="petit-dejeuner" data-course="entree">
+                <figure class="card-media">
+                    <img src="images/entrees/entree 13.jpg" alt="Salade de fruits">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Entrée - Salade de fruits</h4>
+                    <p class="card-desc">Mélange frais et vitaminé</p>
+                    <div class="card-meta">
+                        <span class="price">1 900 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="americaine" data-moment="petit-dejeuner" data-course="plat">
+                <figure class="card-media">
+                    <img src="images/plats/plat 13.jpg" alt="Pancakes">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Plat - Pancakes sirop d'érable</h4>
+                    <p class="card-desc">Moelleux, gourmands</p>
+                    <div class="card-meta">
+                        <span class="price">2 800 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="americaine" data-moment="petit-dejeuner" data-course="dessert">
+                <figure class="card-media">
+                    <img src="images/desserts/dessert 13.jpg" alt="Muffin myrtilles">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Dessert - Muffin myrtilles</h4>
+                    <p class="card-desc">Moelleux, fruits savoureux</p>
+                    <div class="card-meta">
+                        <span class="price">1 800 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <!--AMERICAINE - DEJEUNER-->
+            <article class="card" data-specialite="americaine" data-moment="dejeuner" data-course="entree">
+                <figure class="card-media">
+                    <img src="images/entrees/entree 14.jpg" alt="Coleslaw">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Entrée - Coleslaw</h4>
+                    <p class="card-desc">Chou croquant, sauce légère</p>
+                    <div class="card-meta">
+                        <span class="price">2 200 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="americaine" data-moment="dejeuner" data-course="plat">
+                <figure class="card-media">
+                    <img src="images/plats/plat 14.jpg" alt="Burger maison">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Plat - Burger maison</h4>
+                    <p class="card-desc">Steak grillé, sauce spéciale.</p>
+                    <div class="card-meta">
+                        <span class="price">4 500 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="americaine" data-moment="dejeuner" data-course="dessert">
+                <figure class="card-media">
+                    <img src="images/desserts/dessert 14.jpg" alt="Cheesecake">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Dessert - Cheesecake</h4>
+                    <p class="card-desc">Crémeux, coulis fruits rouges</p>
+                    <div class="card-meta">
+                        <span class="price">2 900 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <!--AMERICAINE -GOUTER-->
+            <article class="card" data-specialite="americaine" data-moment="gouter" data-course="entree">
+                <figure class="card-media">
+                    <img src="images/entrees/entree 15.jpg" alt="Soupe tomate & basilic">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Entrée - Soupe tomate & basilic</h4>
+                    <p class="card-desc">Veloutée, parfum basilic</p>
+                    <div class="card-meta">
+                        <span class="price">2 300 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="americaine" data-moment="gouter" data-course="plat">
+                <figure class="card-media">
+                    <img src="images/plats/plat 15.jpg" alt="Mac & cheese">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Plat - Mac & cheese</h4>
+                    <p class="card-desc">Fromage fondu, gratiné</p>
+                    <div class="card-meta">
+                        <span class="price">3 700 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="americaine" data-moment="gouter" data-course="dessert">
+                <figure class="card-media">
+                    <img src="images/desserts/dessert 15.jpg" alt="Brownie">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Dessert - Brownie</h4>
+                    <p class="card-desc">Dense, fondant</p>
+                    <div class="card-meta">
+                        <span class="price">2 500 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <!--AMERICAINE - DINER-->
+            <article class="card" data-specialite="americaine" data-moment="diner" data-course="entree">
+                <figure class="card-media">
+                    <img src="images/entrees/entree 16.jpg" alt="Bouchées Caesar">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Entrée - Bouchées Caesar</h4>
+                    <p class="card-desc">Croquantes, parseman</p>
+                    <div class="card-meta">
+                        <span class="price">2 400 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="americaine" data-moment="diner" data-course="plat">
+                <figure class="card-media">
+                    <img src="images/plats/plat 16.jpg" alt="Ribs">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Plat - Ribs barbecue</h4>
+                    <p class="card-desc">Tendres, sauce fumée.</p>
+                    <div class="card-meta">
+                        <span class="price">5 800 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="americaine" data-moment="diner" data-course="dessert">
+                <figure class="card-media">
+                    <img src="images/desserts/dessert 16.jpg" alt="Apple pie">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Dessert - Apple pie</h4>
+                    <p class="card-desc">Tarte aux pommes, cannelle</p>
+                    <div class="card-meta">
+                        <span class="price">2 600 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <!--SPECIALITE ASIATIQUE-->
+            <!--ASIATIQUE- PETIT-DEJEUNER-->
+            <article class="card" data-specialite="asiatique" data-moment="petit-dejeuner" data-course="entree">
+                <figure class="card-media">
+                    <img src="images/entrees/entree 17.jpg" alt="Dim sum">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Entrée - Dim sum</h4>
+                    <p class="card-desc">Bouchées vapeur délicates</p>
+                    <div class="card-meta">
+                        <span class="price"> 2 700 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="asiatique" data-moment="petit-dejeuner" data-course="plat">
+                <figure class="card-media">
+                    <img src="images/plats/plat 17.jpg" alt="Congee">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Plat - Congee</h4>
+                    <p class="card-desc">Bouillie de riz savoureuse</p>
+                    <div class="card-meta">
+                        <span class="price">2 400 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="asiatique" data-moment="petit-dejeuner" data-course="dessert">
+                <figure class="card-media">
+                    <img src="images/desserts/dessert 17.jpg" alt="Mochi">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Dessert - Mochi</h4>
+                    <p class="card-desc">Dessert de riz gluant.</p>
+                    <div class="card-meta">
+                        <span class="price">2 000 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <!--ASIATIQUE -DEJEUNER-->
+            <article class="card" data-specialite="asiatique" data-moment="dejeuner" data-course="entree">
+                <figure class="card-media">
+                    <img src="images/entrees/entree 18.jpg" alt="">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Entrée - Rouleaux de printemps</h4>
+                    <p class="card-desc">Herbes fraiches, sauce nuoc-mâm.</p>
+                    <div class="card-meta">
+                        <span class="price">2 600 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="asiatique" data-moment="dejeuner" data-course="plat">
+                <figure class="card-media">
+                    <img src="images/plats/plat 18.jpg" alt="Ramen">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Plat - Ramen</h4>
+                    <p class="card-desc">Bouillon riche, nouilles.</p>
+                    <div class="card-meta">
+                        <span class="price">4 900 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="asiatique" data-moment="dejeuner" data-course="dessert">
+                <figure class="card-media">
+                    <img src="images/desserts/dessert 18.jpg" alt="Perles de coco">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Dessert - Perles de coco</h4>
+                    <p class="card-desc">Coeur sucré, coco râpée</p>
+                    <div class="card-meta">
+                        <span class="price">2 300 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <!--ASIATIQUE GOUTER-->
+            <article class="card" data-specialite="asiatique" data-moment="gouter" data-course="entree">
+                <figure class="card-media">
+                    <img src="images/entrees/entree 19.jpg" alt="Soupe miso">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Entrée - Soupe miso</h4>
+                    <p class="card-desc">Léger unami.</p>
+                    <div class="card-meta">
+                        <span class="price">1 900 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="asiatique" data-moment="gouter" data-course="plat">
+                <figure class="card-media">
+                    <img src="images/plats/plat 19.jpg" alt="Pad Thai">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Plat - Pad Thai</h4>
+                    <p class="card-desc">Nouilles sautées , cacahuètes.</p>
+                    <div class="card-meta">
+                        <span class="price">4 300 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="asiatique" data-moment="gouter" data-course="dessert">
+                <figure class="card-media">
+                    <img src="images/desserts/dessert 19.jpg" alt="Flan coco">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Dessert - Flan coco</h4>
+                    <p class="card-desc"> Onctueux, lait de coco.</p>
+                    <div class="card-meta">
+                        <span class="price">2 100 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <!--ASIATIQUE - DINER-->
+            <article class="card" data-specialite="asiatique" data-moment="diner" data-course="entree">
+                <figure class="card-media">
+                    <img src="images/entrees/entree 20.jpg" alt="Gyoza grillé">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Entrée -Gyoza grillés</h4>
+                    <p class="card-body">Légerement croustillant</p>
+                    <div class="card-meta">
+                        <span class="price">2 500 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="asiatique" data-moment="diner" data-course="plat">
+                <figure class="card-media">
+                    <img src="images/plats/plat 20.jpg" alt="Curry vert">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Plat - Curry vert</h4>
+                    <p class="card-body">Epicé, parfumé.</p>
+                    <div class="card-meta">
+                        <span class="price">5 100 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+            <article class="card" data-specialite="asiatique" data-moment="diner" data-course="dessert">
+                <figure class="card-media">
+                    <img src="images/desserts/dessert 21.jpg" alt="Tapioca">
+                </figure>
+                <div class="card-body">
+                    <h4 class="card-title">Dessert - Perles de Japon</h4>
+                    <p class="card-body">Perlé, lait de coco</p>
+                    <div class="card-meta">
+                        <span class="price">2 200 Fcfa</span>
+                        <a href="reservation.html" class="btn-order">Commander</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+        <section id="boissons">
+            <div class="filter">
+                <h2 class="filter-title">Nos Boissons</h2>
+                <p class="intro">Découvrez nos boissons locales rafraichissantes et une sélection internationaales pour
+                    accompagner vos repas
+                </p>
+                <div id="drinkFilters" class="filter-group">
+                    <button class="active" data-filter="all">Toutes</button>
+                    <button data-filter="local">Locales</button>
+                    <button data-filter="international">Internationales</button>
+                </div>
+            </div>
+            <div class="carousel-container">
+                <button class="carousel-btn prev">&#10094;</button>
+                <div class="carousel-track">
+                    <div class="card drink local">
+                        <img src="images/boissons/boisson 6.jpg" alt="Bissap">
+                        <h3>Bissap</h3>
+                        <p>Jus d'hibiscus frais et parfumé</p>
+                        <span class="pricedrink">Fcfa</span>
+                        <a href="reservation.html" class="btn-commande">Commander</a>
+                    </div>
+                    <div class="card drink local">
+                        <img src="images/boissons/boisson 2.jpg" alt="Jus de gingembre">
+                        <h3>Jus de gingembre</h3>
+                        <p>Epicé rafraichissant et tonifiant</p>
+                        <span class="pricedrink">+2 000 Fcfa</span>
+                          <a href="reservation.html" class="btn-commande">Commander</a>
+                    </div>
+                    <div class="card drink local">
+                        <img src="images/boissons/boisson 3.jpg" alt="Jus de tamarin">
+                        <h3>Jus de tamarin</h3>
+                        <p>Rafraichissant et parfumé</p>
+                        <span class="pricedrink">2 000 Fcfa</span>
+                          <a href="reservation.html" class="btn-commande">Commander</a>
+                    </div>
+                    <div class="card drink international">
+                        <img src="images/boissons/boisson 4.jpg" alt="Coca-cola">
+                        <h3>Coca-cola</h3>
+                        <p>La boisson pétillante incontournable</p>
+                        <span class="pricedrink">2 000 Fcfa</span>
+                          <a href="reservation.html" class="btn-commande">Commander</a>
+                    </div>
+                    <div class="card drink international">
+                        <img src="images/boissons/boisson 5.jpg" alt="Milshake">
+                        <h3>Milshake</h3>
+                        <p>Lait à la vanille ou chocolat</p>
+                        <span class="pricedrink">4 000 Fcfa</span>
+                          <a href="reservation.html" class="btn-commande">Commander</a>
+                    </div>
+                    <div class="card drink international">
+                        <img src="images/boissons/boisson 6.jpg" alt="Macha latte">
+                        <h3>Macha latte glacé </h3>
+                        <p>Frais et rafraichissant</p>
+                        <span class="pricedrink">2 000 Fcfa</span>
+                          <a href="reservation.html" class="btn-commande">Commander</a>
+                    </div>
+                </div>
+                <button class="carousel-btn next">&#10095;</button>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3 class="footer-logo">Saveurs du Benin</h3>
+                <p>Une expérience culinaire unique melant traditions béninoises et découvertes du monde</p>
+            </div>
+            <div class="footer-col">
+                <h4>Horaires</h4>
+                <ul>
+                    <li>Lundi-Samedi :06h30 23h</li>
+                    <li>Dimanche:09h-23h</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Liens rapides</h4>
+                <ul>
+                   <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="reservation.html">Réservation</a></li>
+                    <li><a href="contact.html">Contact</a></li> 
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Suivez-nous</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Saveurs du Bénin - Tous droits reservés</p>
+        </div>
+
+    </footer>
+    <script src="menu.js"></script>
+
+</body>
+
+</html>

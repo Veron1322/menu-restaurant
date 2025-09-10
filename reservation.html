@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservation & Commande - Délices du Bénin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Great+Vibes&family=Poppins:wght@100;500;700&family=Roboto:wght@100..900&display=swap');
+
+        /* Style général */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fffaf4;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 10%;
+            background: #ff914d;
+            color: white;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+             font-family: "Great Vibes", cursive;
+             font-size: 3.5rem;
+        }
+
+        .navbar ul {
+            display: flex;
+            list-style: none;
+        }
+
+        .navbar ul li {
+            margin: 0 15px;
+        }
+
+        .navbar ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .navbar ul li a.active {
+            text-decoration: underline;
+        }
+
+        /* Section home */
+        .home {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 60px 10%;
+        }
+
+        .home-left h4 {
+            color: #ff914d;
+             font-family: "Great Vibes", cursive;
+             font-size: 2.5rem;
+        }
+
+        .home-left h2 {
+            font-size: 4rem;
+            margin: 15px 0;
+             font-family: "Great Vibes", cursive;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-top: 15px;
+            margin-right: 10px;
+            background: #ff914d;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background: #ff6f00;
+        }
+
+        /* Formulaire réservation */
+        .reservation {
+            padding: 50px 10%;
+            background: #fff3e6;
+            text-align: center;
+        }
+
+        .reservation form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .reservation input,
+        .reservation textarea {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .reservation button {
+            padding: 10px;
+            background: #ff914d;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .reservation button:hover {
+            background: #ff6f00;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #confirmation {
+            margin-top: 20px;
+            color: green;
+            font-weight: bold;
+        }
+
+        /* Formulaire commande en ligne */
+        .delivery {
+            padding: 50px 10%;
+            background: #fff8f2;
+            text-align: center;
+        }
+
+        .delivery form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .delivery input,
+        .delivery textarea {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .delivery button {
+            padding: 10px;
+            background: #ff914d;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .delivery button:hover {
+            background: #ff6f00;
+        }
+
+        #confirmation-delivery {
+            margin-top: 20px;
+            color: green;
+            font-weight: bold;
+        }
+
+        /* Infos pratiques */
+        .infos {
+            padding: 50px 10%;
+            background: #fef5ef;
+        }
+        .infos h2,h3{
+             font-family: "Great Vibes", cursive;
+             font-size: 2rem;
+
+        }
+
+        .infos-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .fast-links {
+            list-style: none;
+        }
+
+        .fast-links a {
+            text-decoration: none;
+            color: #333;
+            padding: 0.4rem 1rem;
+            border-radius: 15px;
+
+        }
+
+        .fast-links a:hover {
+            background: #ff914d;
+            color: #fff;
+        }
+
+        .lien i {
+            font-size: 50px;
+            color: #ff914d;
+
+        }
+
+        .lien i:hover {
+            transform: translateY(-2px);
+        }
+
+        /* FAQ */
+        .faq {
+            padding: 50px 10%;
+        }
+        .faq h2{
+            font-family: "Great Vibes", cursive;
+            font-size: 2.5rem; 
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+        }
+
+        .faq-item h4 {
+            color: #ff914d;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #ff914d;
+            color: white;
+             
+        }
+        .footer-note{
+           font-family: "Great Vibes", cursive;
+           font-size: 2rem; 
+        }
+
+        /* --------- Responsive --------- */
+
+        /* Tablettes */
+        @media (max-width: 900px) {
+            .home {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .home-right img {
+                width: 100%;
+                max-width: 350px;
+                margin-top: 20px;
+            }
+        }
+
+        /* Mobiles */
+        @media (max-width: 768px) {
+            .infos-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .navbar ul {
+                flex-direction: column;
+                margin-top: 10px;
+            }
+
+            .navbar ul li {
+                margin: 10px 0;
+            }
+
+            .home-left h2 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER avec logo + navbar -->
+    <header>
+        <div class="logo">Saveurs du Bénin</div>
+        <nav class="navbar">
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="reservation.html" class="active">Réservation</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- SECTION HOME -->
+    <section class="home">
+        <div class="home-left">
+            <h4>Bienvenue chez nous</h4>
+            <h2>Réservez ou commandez en ligne</h2>
+            <p>Profitez d’une expérience culinaire unique avec nos mets béninois traditionnels.</p>
+            <a href="#reservation-form" class="btn">Réserver une table</a>
+            <a href="#delivery-form" class="btn">Commander en ligne</a>
+        </div>
+        <div class="home-right">
+            <img src="images/entrees/fond 3.jpg" alt="Restaurant béninois">
+        </div>
+    </section>
+
+    <!-- FORMULAIRE DE RÉSERVATION -->
+    <section id="reservation-form" class="reservation">
+        <h2>Formulaire de réservation</h2>
+        <form id="form">
+            <input type="text" placeholder="Nom complet" required>
+            <input type="email" placeholder="Adresse email" required>
+            <input type="tel" placeholder="Téléphone" required>
+            <input type="date" required>
+            <input type="time" required>
+            <input type="number" placeholder="Nombre de personnes" min="1" required>
+            <textarea placeholder="Message (optionnel)"></textarea>
+            <button type="submit">Envoyer la réservation</button>
+        </form>
+        <p id="confirmation" class="hidden">✅ Merci ! Votre réservation a bien été envoyée.</p>
+    </section>
+
+    <!-- FORMULAIRE DE COMMANDE EN LIGNE & LIVRAISON -->
+    <section id="delivery-form" class="delivery">
+        <h2>Commande en ligne & Livraison</h2>
+        <form id="form-delivery">
+            <input type="text" name="name" placeholder="Nom complet" required>
+            <input type="email" name="email" placeholder="Adresse email" required>
+            <input type="tel" name="phone" placeholder="Téléphone" required>
+            <input type="text" name="address" placeholder="Adresse de livraison" required>
+            <input type="text" name="dish" placeholder="Plat souhaité" required>
+            <input type="number" name="quantity" placeholder="Quantité" min="1" required>
+            <textarea name="message" placeholder="Message (optionnel)"></textarea>
+            <button type="submit">Commander maintenant</button>
+        </form>
+        <p id="confirmation-delivery" class="hidden">✅ Merci ! Votre commande a bien été envoyée.</p>
+    </section>
+
+    <!-- INFOS PRATIQUES -->
+    <section class="infos">
+        <h2>Informations pratiques</h2>
+        <div class="infos-grid">
+            <div>
+                <h3>Horaires</h3>
+                <p> Lundi-Samedi :06h30 23h</p>
+                <p> Dimanche : 09h 23h</p>
+            </div>
+            <div>
+                <h3>Adresse</h3>
+                <p>Cotonou, Bénin</p>
+                <h3>Contact</h3>
+                <p>+229 59 94 68 11</p>
+                <p>contacts@saveursdubénin.bj</p>
+            </div>
+            <div>
+                <h3>Liens Rapide</h3>
+                <ul class="fast-links">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="reservation.html">Réservation</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="lien">
+                <h3>Suivez-nous</h3>
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i> </a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <h2>FAQ</h2>
+        <div class="faq-item">
+            <h4>Peut-on annuler une réservation ?</h4>
+            <p>Oui, vous pouvez annuler gratuitement jusqu’à 2h avant l’heure prévue.</p>
+        </div>
+        <div class="faq-item">
+            <h4>Faites-vous des plats à emporter ?</h4>
+            <p>Oui, vous pouvez commander vos plats préférés à emporter.</p>
+        </div>
+        <div class="faq-item">
+            <h4>Acceptez-vous les paiements par carte ?</h4>
+            <p>Oui, nous acceptons cartes bancaires et mobile money.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p class="footer-note">&copy; 2025 Saveur du Bénin - Tous droits réservés</p>
+    </footer>
+
+    <!-- Script JS -->
+    <script src="reservation.js"></script>
+</body>
+
+</html>

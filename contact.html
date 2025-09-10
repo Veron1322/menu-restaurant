@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Restaurant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Great+Vibes&family=Poppins:wght@100;500;700&family=Roboto:wght@100..900&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #fff8f0, #fdebd0);
+            /* Dégradé harmonieux */
+            color: #333;
+        }
+
+        /* HEADER */
+        .site-header {
+            background: #ff914d;
+            /* rappel orange réservation */
+            color: #fff;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .site-header .logo {
+            font-size: 3rem;
+            font-weight: bold;
+            font-family: "Great Vibes", cursive;
+        }
+
+        .site-header nav ul {
+            display: flex;
+            list-style: none;
+            
+        }
+
+        .site-header nav ul li {
+            margin-left: 20px;
+            
+        }
+
+        .site-header nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            transition: 0.3s;
+            
+        }
+
+        .site-header nav ul li a:hover,
+        .site-header nav ul li a.active {
+            text-decoration: underline;
+        }
+
+        /* INTRO */
+        .contact-intro {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .contact-intro h1 {
+            font-size: 3rem;
+            color: #ff914d;
+            margin-bottom: 15px;
+             font-family: "Great Vibes", cursive;
+        }
+
+        /* SECTION PRINCIPALE */
+        .contact-main {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 50px;
+        }
+
+        .contact-info h2,
+        .contact-form h2 {
+            color: #ff914d;
+            margin-bottom: 15px;
+             font-family: "Great Vibes", cursive;
+             font-size: 2.5rem;
+        }
+
+        .contact-info p {
+            margin: 8px 0;
+        }
+
+        .quick-links ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .quick-links ul li {
+            margin: 5px 0;
+        }
+
+        .quick-links ul li a {
+            color: #333;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .quick-links ul li a:hover {
+            color: #ff914d;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin-right: 10px;
+            color: #333;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            color: #ff914d;
+        }
+
+        .social-links i {
+            font-size: 30px;
+        }
+
+        /* FORMULAIRE */
+        .contact-form form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-form label {
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: #ff914d;
+        }
+
+        .contact-form button {
+            margin-top: 15px;
+            padding: 12px;
+            background: #ff914d;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .contact-form button:hover {
+            background: #e67d34;
+        }
+
+        /* MAP */
+        .map {
+            margin: 40px 0;
+        }
+
+        /* FOOTER amélioré */
+        .site-footer {
+            background: #333;
+            color: #fff;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .footer-container h3 {
+            color: #ff914d;
+            margin-bottom: 10px;
+             font-family: "Great Vibes", cursive;
+        }
+
+        .footer-container ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-container ul li {
+            margin: 5px 0;
+        }
+
+        .footer-container a {
+            color: #fff;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-container a:hover {
+            color: #ff914d;
+        }
+
+        .footer-note {
+            margin-top: 15px;
+            font-size: 2rem;
+            opacity: 0.8;
+             font-family: "Great Vibes", cursive;
+        }
+
+        /* POPUP stylée */
+        .popup {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .popup-content {
+            background: #fff8f0;
+            border: 2px solid #ff914d;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            max-width: 300px;
+             font-family: "Great Vibes", cursive;
+        }
+
+        .popup-content p {
+            margin-bottom: 15px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        #closePopup {
+            background: #ff914d;
+            border: none;
+            padding: 10px 20px;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #closePopup:hover {
+            background: #e67d34;
+        }
+
+        /* Tablettes */
+        @media (max-width: 992px) {
+            .contact-main {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-info,
+            .contact-form {
+                width: 90%;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .footer-container div {
+                margin-bottom: 20px;
+            }
+        }
+
+        /* Smartphones */
+        @media (max-width: 600px) {
+            header nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .contact-intro h1 {
+                font-size: 1.8em;
+            }
+
+            .contact-intro p {
+                font-size: 1em;
+            }
+
+            .contact-form form {
+                gap: 10px;
+            }
+
+            .contact-form input,
+            .contact-form textarea {
+                font-size: 0.9em;
+                padding: 8px;
+            }
+
+            .contact-form button {
+                font-size: 0.9em;
+                padding: 8px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER identique aux autres pages -->
+    <header class="site-header">
+        <div class="logo">Saveurs du Bénin</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="reservation.html">Réservation</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- INTRODUCTION -->
+    <section class="contact-intro">
+        <h1>Contactez-nous</h1>
+        <p>Une question, une réservation spéciale ou un événement ? Nous sommes à votre écoute.</p>
+    </section>
+
+    <!-- SECTION CONTACT PRINCIPALE -->
+    <section class="contact-main">
+        <!-- Colonne gauche -->
+        <div class="contact-info">
+            <h2>Nos coordonnées</h2>
+            <p><strong>📍 Adresse :</strong> 123 Rue des Saveurs, Cotonou</p>
+            <p><strong>☎️ Téléphone :</strong> +229 59 94 68 11</p>
+            <p><strong>📧 Email :</strong> contacts@saveursdubénin.bj</p>
+            <p><strong>🕒 Horaires :</strong>
+                Lundi-Samedi :06h30 23h
+                Dimanche : 09h 23h
+            </p>
+
+            <!-- Liens rapides -->
+            <div class="quick-links">
+                <h3>Liens rapides</h3>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="reservation.html">Réservation</a></li>
+                </ul>
+            </div>
+
+            <!-- Réseaux sociaux -->
+            <div class="social-links">
+                <h3>Suivez-nous</h3>
+                <a href="#"> <i class="fa-brands fa-facebook"></i></a>
+                <a href="#"> <i class="fa-brands fa-instagram"></i></a>
+                <a href="#"> <i class="fa-brands fa-square-twitter"></i> </a>
+            </div>
+        </div>
+
+        <!-- Colonne droite (formulaire) -->
+        <div class="contact-form">
+            <h2>Envoyez-nous un message</h2>
+            <form id="contactForm">
+                <label for="name">Nom</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="subject">Sujet</label>
+                <input type="text" id="subject" name="subject" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+
+                <button type="submit">Envoyer</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- GOOGLE MAPS -->
+    <section class="map">
+    <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1984.9425473625126!2d2.436006776474621!3d6.370292824238635!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x102357c81eb3c0a9%3A0x3e32a4f78dfb8b7!2sCotonou!5e0!3m2!1sfr!2sbj!4v1691067274407!5m2!1sfr!2sbj"
+        width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    </section>
+
+    <!-- FOOTER amélioré -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <!-- Liens rapides -->
+            <div>
+                <h3>Liens rapides</h3>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="reservation.html">Réservation</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Horaires -->
+            <div>
+                <h3>Horaires</h3>
+                <p> Lundi-Samedi :06h30 23h</p>
+                <p> Dimanche : 09h 23h</p>
+            </div>
+
+            <!-- Réseaux sociaux -->
+            <div>
+                <h3>Suivez-nous</h3>
+                <a href="#"> <i class="fa-brands fa-facebook"></i></a> |
+                <a href="#"> <i class="fa-brands fa-instagram"></i></a> |
+                <a href="#"><i class="fa-brands fa-square-twitter"></i> </a>
+            </div>
+        </div>
+        <p class="footer-note">&copy; 2025 Saveurs du Bénin. Tous droits réservés.</p>
+    </footer>
+
+    <!-- POPUP -->
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <p>✅ Votre message a bien été envoyé !</p>
+            <button id="closePopup">Fermer</button>
+        </div>
+    </div>
+
+    <!-- SCRIPT -->
+    <script src="contact.js"></script>
+</body>
+
+</html>
